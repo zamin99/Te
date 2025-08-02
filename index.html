@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI APK Builder - FK Tools</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #00ff00aa;
+    }
+    h1 {
+      text-align: center;
+      color: #00ff88;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+    }
+    input[type="file"],
+    textarea {
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #2c2c2c;
+      color: #fff;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #00ff88;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #loading, #download {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+    }
+    #loading p {
+      color: #ff0;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI APK Builder</h1>
+    
+    <label for="prompt">✍️ Write App Idea (Prompt):</label>
+    <textarea id="prompt" rows="4" placeholder="e.g., Make a calculator app..."></textarea>
+    
+    <label for="code">📁 Or Upload Code (HTML/JS):</label>
+    <input type="file" id="code" accept=".zip,.html,.js,.css" />
+
+    <button onclick="generateAPK()">🚀 Generate APK</button>
+
+    <div id="loading">
+      <p>📦 Building your APK... Please wait ⏳</p>
+    </div>
+
+    <div id="download">
+      <a href="fake_app.apk" download>
+        <button style="background:#00ccff;color:white;">⬇️ Download APK</button>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function generateAPK() {
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('download').style.display = 'none';
+
+      setTimeout(() => {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('download').style.display = 'block';
+        alert("✅ APK file ready (Demo Mode). Real build requires backend.");
+      }, 4000); // Simulate 4 second build time
+    }
+  </script>
+</body>
+    </html>
